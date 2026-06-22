@@ -1,0 +1,12 @@
+# design
+- Never use emojis; use FontAwesome icons or leave image placeholders instead. Confidence: 0.80
+- Use floral/ornamental separators between all sections. Confidence: 0.80
+- Use calligraphic fonts for heading and accent text. Confidence: 0.70
+- Include countdown or time-remaining display in date/event sections. Confidence: 0.65
+- Use falling pinkish flower petal animations throughout the site for ambiance — run indefinitely (not tied to in-view), use generous counts (30+) at moderate-fast speed. Confidence: 0.78
+- Use pinkish/rosy color palette for the final section instead of amber/yellow tones. Confidence: 0.70
+- Prefer rich, lifelike animations and interactivity across all sections. Confidence: 0.70
+- Use parallax scrolling effects for the gallery section. Confidence: 0.65
+- Add smooth section-to-section transition animations throughout the page. Confidence: 0.65
+- Animate bride/groom names with a handwriting-style drawing reveal (SVG stroke-dashoffset or similar \"someone is drawing it\" effect). Confidence: 0.65
+- In gallery sections, make photos larger and stack them like scattered physical photos tilted on top of one another rather than a clean grid. Confidence: 0.65
