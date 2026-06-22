@@ -120,7 +120,7 @@ export default function DateSection() {
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 1.2, delay: 1.0, ease: 'easeOut' }}
               >
-                Saturday, 15th of Kartik, 2083
+                Sunday, 14th of Ashar, 2083
               </motion.p>
               <motion.div
                 className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-300/20 to-transparent"

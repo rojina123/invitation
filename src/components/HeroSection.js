@@ -237,7 +237,7 @@ export default function HeroSection() {
 
             {/* Family info */}
             <motion.p className="text-xs md:text-sm text-white/70 font-[var(--font-patrick)] italic drop-shadow-sm mt-1" variants={staggerItem}>
-              Daughter of [___] <span className="text-white/40 mx-2">&amp;</span> Son of [___]
+              Daughter of Bholanath Adhikari & Chet Kumari Adhikari <span className="text-white/40 mx-2">&amp;</span> Son of Kesav Prasad Koirala & Bidhya Bhattrai(Koirala)
             </motion.p>
 
             {/* Scroll hint */}

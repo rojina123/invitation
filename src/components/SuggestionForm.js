@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Send, CheckCircle, AlertCircle } from 'lucide-react';
 
-const FORMSPREE_URL = 'https://formspree.io/f/your-formspree-id-here';
+const FORMSPREE_URL = 'https://formspree.io/f/xrewgygb';
 
 export default function SuggestionForm() {
   const ref = useRef(null);
