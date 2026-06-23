@@ -1,4 +1,4 @@
-import { Amita, Patrick_Hand, Great_Vibes } from 'next/font/google';
+import { Amita, Playfair_Display, Great_Vibes } from 'next/font/google';
 import './globals.css';
 
 const amita = Amita({
@@ -8,10 +8,10 @@ const amita = Amita({
   display: 'swap',
 });
 
-const patrickHand = Patrick_Hand({
+const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
-  weight: '400',
-  variable: '--font-patrick',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-display',
   display: 'swap',
 });
 
@@ -37,9 +37,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${amita.variable} ${patrickHand.variable} ${greatVibes.variable}`}
+      className={`${amita.variable} ${playfairDisplay.variable} ${greatVibes.variable}`}
     >
-      <body className="font-[var(--font-patrick)] antialiased">
+      <body className="font-[var(--font-display)] antialiased">
         {children}
       </body>
     </html>

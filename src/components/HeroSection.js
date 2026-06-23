@@ -120,7 +120,7 @@ export default function HeroSection() {
             transition={{ duration: 0.6 }}
           >
             <motion.p
-              className="text-white/70 text-xs md:text-sm mb-4 md:mb-6 font-[var(--font-patrick)] tracking-[0.3em] uppercase"
+              className="text-white/70 text-xs md:text-sm mb-4 md:mb-6 font-[var(--font-display)] tracking-[0.3em] uppercase"
               animate={{ opacity: [0.4, 1, 0.4] }}
               transition={{ duration: 2.5, repeat: Infinity }}
             >
@@ -160,21 +160,17 @@ export default function HeroSection() {
 
             {/* Rotating mandala behind Ganesh */}
             <motion.div
-              className="absolute top-[15%] w-24 h-24 md:w-32 md:h-32 rounded-full pointer-events-none"
+              className="absolute top-[12%] w-32 h-32 md:w-40 md:h-40 rounded-full pointer-events-none"
               style={{ background: 'radial-gradient(circle, rgba(255,215,150,0.08) 0%, transparent 70%)' }}
               animate={{ scale: [1, 1.2, 1], rotate: [0, 360], opacity: [0.2, 0.4, 0.2] }}
               transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
             />
 
             <motion.div variants={staggerItem}>
-              <Sparkles className="w-4 h-4 md:w-5 md:h-5 text-white/50 mb-1 md:mb-2" />
-            </motion.div>
-
-            <motion.div variants={staggerItem}>
               <motion.img
                 src="/assets/ganesh.png"
                 alt="Ganesh"
-                className="w-10 h-10 md:w-16 md:h-16 object-contain mb-2 drop-shadow-lg"
+                className="w-24 h-24 md:w-32 md:h-32 object-contain mb-3 drop-shadow-lg"
                 animate={{ y: [0, -3, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                 onError={(e) => { e.target.style.display = 'none'; }}
@@ -188,6 +184,24 @@ export default function HeroSection() {
             <motion.p className="text-xs md:text-base text-white/80 font-[var(--font-amita)] text-center leading-relaxed mb-3 px-2 drop-shadow-sm" variants={staggerItem}>
               मङ्गलं भगवान् विष्णुः मङ्गलं गरुडध्वजः
             </motion.p>
+
+            {/* Bride & Groom photo */}
+            <motion.div variants={staggerItem} className="mb-3">
+              <div className="relative inline-block">
+                <motion.div
+                  className="absolute inset-0 rounded-full"
+                  style={{ background: 'radial-gradient(circle, rgba(255,215,150,0.2) 0%, transparent 70%)' }}
+                  animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.6, 0.3] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                />
+                <img
+                  src="/assets/bride-groom.jpg"
+                  alt="Bride & Groom"
+                  className="w-32 h-32 md:w-40 md:h-40 object-cover border-4 border-white/40 shadow-lg relative z-10"
+                  onError={(e) => { e.target.style.display = 'none'; }}
+                />
+              </div>
+            </motion.div>
 
             <motion.div variants={staggerItem}>
               <FlowerSeparator className="mb-3 md:mb-4 light" />
@@ -210,20 +224,44 @@ export default function HeroSection() {
                 transition={{ duration: 1.8, delay: 1.4, ease: 'easeInOut' }}
               />
 
-              {/* Text reveal with a sweeping clip-path */}
-              <div className="relative inline-block overflow-hidden px-1">
-                <motion.p
-                  className="text-2xl md:text-4xl lg:text-5xl text-white font-[var(--font-great-vibes)] drop-shadow-lg leading-[1.3]"
-                  initial={{ clipPath: 'inset(0 100% 0 0)' }}
-                  animate={{ clipPath: 'inset(0 0% 0 0)' }}
-                  transition={{ duration: 2, delay: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-                >
-                  Ganesh <span className="text-white/50 text-xl md:text-3xl lg:text-4xl">&amp;</span> Ishwara
-                </motion.p>
+              {/* Handwriting-style character-by-character reveal */}
+              <div className="relative inline-block px-1">
+                <p className="text-2xl md:text-4xl lg:text-5xl text-white font-[var(--font-great-vibes)] drop-shadow-lg leading-[1.3]">
+                  {Array.from("Ganesh").map((char, i) => (
+                    <motion.span
+                      key={i}
+                      className="inline-block"
+                      initial={{ opacity: 0, x: -10, rotate: -5 }}
+                      animate={{ opacity: 1, x: 0, rotate: 0 }}
+                      transition={{ duration: 0.35, delay: 1.2 + i * 0.12, ease: 'easeOut' }}
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                  <motion.span
+                    className="text-white/50 text-xl md:text-3xl lg:text-4xl mx-1"
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.4, delay: 1.2 + 6 * 0.12 + 0.1, ease: 'easeOut' }}
+                  >
+                    &amp;
+                  </motion.span>
+                  {Array.from("Ishwara").map((char, i) => (
+                    <motion.span
+                      key={i}
+                      className="inline-block"
+                      initial={{ opacity: 0, x: -10, rotate: -5 }}
+                      animate={{ opacity: 1, x: 0, rotate: 0 }}
+                      transition={{ duration: 0.35, delay: 1.2 + (6 + 1 + i) * 0.12, ease: 'easeOut' }}
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </p>
 
                 {/* Golden glow that follows the text reveal */}
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300/15 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300/15 to-transparent pointer-events-none"
                   initial={{ x: '-100%' }}
                   animate={{ x: '200%' }}
                   transition={{ duration: 2.5, delay: 1.2, ease: 'easeInOut' }}
@@ -236,7 +274,7 @@ export default function HeroSection() {
             </motion.div>
 
             {/* Family info */}
-            <motion.p className="text-xs md:text-sm text-white/70 font-[var(--font-patrick)] italic drop-shadow-sm mt-1" variants={staggerItem}>
+            <motion.p className="text-xs md:text-sm text-white/70 font-[var(--font-display)] italic drop-shadow-sm mt-1" variants={staggerItem}>
               Daughter of Bholanath Adhikari & Chet Kumari Adhikari <span className="text-white/40 mx-2">&amp;</span> Son of Kesav Prasad Koirala & Bidhya Bhattrai(Koirala)
             </motion.p>
 
@@ -246,7 +284,7 @@ export default function HeroSection() {
               variants={staggerItem}
             >
               <motion.p
-                className="text-white/40 text-[10px] md:text-xs font-[var(--font-patrick)] tracking-[0.2em]"
+                className="text-white/40 text-[10px] md:text-xs font-[var(--font-display)] tracking-[0.2em]"
                 animate={{ y: [0, 4, 0] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >

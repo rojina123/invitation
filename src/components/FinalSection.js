@@ -8,7 +8,7 @@ import FallingPetals from './FallingPetals';
 function GlowRing({ index }) {
   return (
     <motion.div
-      className="absolute inset-0 rounded-full"
+      className="absolute inset-0"
       style={{ background: 'radial-gradient(circle, rgba(244,114,182,0.2) 0%, transparent 70%)' }}
       animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.7, 0.3] }}
       transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: index * 0.3 }}
@@ -88,7 +88,7 @@ export default function FinalSection() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.5 }}
         >
-          <p className="text-lg md:text-xl lg:text-2xl text-rose-900 font-[var(--font-patrick)] italic leading-relaxed">
+          <p className="text-lg md:text-xl lg:text-2xl text-rose-900 font-[var(--font-display)] italic leading-relaxed">
             Your presence will make our celebration
             <br />
             truly magical, so we earnestly invite you.
@@ -121,9 +121,14 @@ export default function FinalSection() {
             animate={isInView ? { y: [0, -5, 0] } : {}}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
           >
-            <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-pink-100 via-rose-100 to-pink-50 border-2 border-pink-300/50 shadow-xl flex items-center justify-center">
+            <div className="relative w-32 h-32 md:w-40 md:h-40 bg-gradient-to-br from-pink-100 via-rose-100 to-pink-50 border-4 border-pink-300/60 shadow-xl flex items-center justify-center overflow-hidden">
               <GlowRing index={0} />
-              <User className="w-8 h-8 md:w-10 md:h-10 text-pink-600/60 relative z-10" />
+              <img
+                src="/assets/bride.jpg"
+                alt="Ishwara"
+                className="w-full h-full object-cover relative z-10"
+                onError={(e) => { e.target.style.display = 'none'; e.target.parentElement.innerHTML += '<svg class=\"w-12 h-12 md:w-14 md:h-14 text-pink-600/60\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg>'; }}
+              />
             </div>
             <span className="text-rose-800 text-base md:text-lg font-[var(--font-great-vibes)] tracking-wide">
               Ishwara
@@ -144,9 +149,14 @@ export default function FinalSection() {
             animate={isInView ? { y: [0, -5, 0] } : {}}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
           >
-            <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-pink-100 via-rose-100 to-pink-50 border-2 border-pink-300/50 shadow-xl flex items-center justify-center">
+            <div className="relative w-32 h-32 md:w-40 md:h-40 bg-gradient-to-br from-pink-100 via-rose-100 to-pink-50 border-2 border-pink-300/50 shadow-xl flex items-center justify-center overflow-hidden">
               <GlowRing index={1} />
-              <User className="w-8 h-8 md:w-10 md:h-10 text-pink-600/60 relative z-10" />
+              <img
+                src="/assets/groom.jpg"
+                alt="Ganesh Prasadh"
+                className="w-full h-full object-cover relative z-10"
+                onError={(e) => { e.target.style.display = 'none'; e.target.parentElement.innerHTML += '<svg class=\"w-12 h-12 md:w-14 md:h-14 text-pink-600/60\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg>'; }}
+              />
             </div>
             <span className="text-rose-800 text-base md:text-lg font-[var(--font-great-vibes)] tracking-wide">
               Ganesh Prasadh
@@ -169,7 +179,7 @@ export default function FinalSection() {
           <img
             src="/assets/ganesh.png"
             alt="Ganesh"
-            className="w-9 h-9 md:w-12 md:h-12 object-contain mx-auto relative z-10"
+            className="w-16 h-16 md:w-20 md:h-20 object-contain mx-auto relative z-10"
             onError={(e) => { e.target.style.display = 'none'; }}
           />
         </motion.div>
@@ -179,7 +189,7 @@ export default function FinalSection() {
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 1, delay: 1.6 }}
         >
-          <p className="text-pink-500/40 text-xs md:text-sm font-[var(--font-patrick)] italic tracking-wider">
+          <p className="text-pink-500/40 text-xs md:text-sm font-[var(--font-display)] italic tracking-wider">
             — With love and blessings —
           </p>
         </motion.div>

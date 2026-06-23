@@ -13,14 +13,14 @@ const GALLERY_IMAGES = [
 const ROTATIONS = [-3, 2, -2, 1];
 
 function SlideUpImage({ image, index, total, scrollYProgress }) {
-  // Image starts below viewport and slides up to center as its range activates
-  const start = index / total;
-  const end = (index + 1) / total;
+  // Overlapping scroll ranges so each image appears sooner
+  const rangeStart = index * 0.18;
+  const rangeEnd = 0.2 + index * 0.22;
 
-  const y = useTransform(scrollYProgress, [start, end], [120, 0]);
-  const opacity = useTransform(scrollYProgress, [start, end], [0, 1]);
-  const scale = useTransform(scrollYProgress, [start, (start + end) / 2, end], [0.85, 1.05, 1]);
-  const rotate = useTransform(scrollYProgress, [start, end], [ROTATIONS[index], 0]);
+  const y = useTransform(scrollYProgress, [rangeStart, rangeEnd], [120, 0]);
+  const opacity = useTransform(scrollYProgress, [rangeStart, rangeEnd], [0, 1]);
+  const scale = useTransform(scrollYProgress, [rangeStart, (rangeStart + rangeEnd) / 2, rangeEnd], [0.85, 1.05, 1]);
+  const rotate = useTransform(scrollYProgress, [rangeStart, rangeEnd], [ROTATIONS[index], 0]);
 
   return (
     <motion.div
@@ -30,16 +30,16 @@ function SlideUpImage({ image, index, total, scrollYProgress }) {
         opacity,
         scale,
         rotate,
-        zIndex: total - index,
-        width: 'clamp(220px, 50vw, 340px)',
+        zIndex: index + 1,
+        width: 'clamp(320px, 60vw, 500px)',
       }}
     >
-      <div className="relative rounded-xl overflow-hidden shadow-xl border border-amber-200/40 bg-white/30 backdrop-blur-sm p-1.5">
-        <div className="rounded-lg overflow-hidden bg-amber-50" style={{ maxHeight: '50vh' }}>
+      <div className="relative rounded-xl overflow-hidden shadow-xl border border-amber-200/40 bg-white/30 backdrop-blur-sm p-2">
+        <div className="rounded-lg overflow-hidden bg-amber-50">
           <img
             src={image.src}
             alt={image.alt}
-            className="w-full h-auto object-contain max-h-[50vh]"
+            className="w-full h-auto object-contain"
             onError={(e) => {
               e.target.style.display = 'none';
               e.target.parentElement.innerHTML = `
@@ -55,8 +55,10 @@ function SlideUpImage({ image, index, total, scrollYProgress }) {
   );
 }
 
-function StackDot({ scrollYProgress, index, total }) {
-  const dotOpacity = useTransform(scrollYProgress, [index / total, (index + 1) / total], [0.3, 1]);
+function StackDot({ scrollYProgress, index }) {
+  const dotStart = index * 0.18;
+  const dotEnd = 0.2 + index * 0.22;
+  const dotOpacity = useTransform(scrollYProgress, [dotStart, dotEnd], [0.3, 1]);
   return <motion.span className="block w-1.5 h-1.5 rounded-full bg-amber-700" style={{ opacity: dotOpacity }} />;
 }
 
@@ -68,14 +70,14 @@ export default function Gallery() {
   });
 
   return (
-    <section ref={sectionRef} className="relative" style={{ height: `${GALLERY_IMAGES.length * 100 + 80}vh` }}>
+    <section ref={sectionRef} className="relative" style={{ height: `${GALLERY_IMAGES.length * 160 + 160}vh` }}>
       <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden">
         {/* Header — always visible at top */}
         <div className="mb-4 md:mb-6 text-center relative z-10 px-4">
-          <p className="text-amber-700/60 text-xs md:text-sm tracking-[0.3em] uppercase mb-2 font-[var(--font-patrick)]">
+          <p className="text-amber-700/60 text-xs md:text-sm tracking-[0.3em] uppercase mb-2 font-[var(--font-display)]">
             Our Journey
           </p>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl text-amber-900 font-[var(--font-patrick)] italic">
+          <h2 className="text-3xl md:text-5xl lg:text-6xl text-amber-900 font-[var(--font-display)] italic">
             Gallery
           </h2>
           <div className="mt-2 flex items-center justify-center gap-2">
@@ -86,7 +88,7 @@ export default function Gallery() {
         </div>
 
         {/* Image stack — each image slides up from bottom */}
-        <div className="relative w-full flex items-center justify-center" style={{ height: '55vh' }}>
+        <div className="relative w-full flex items-center justify-center" style={{ height: '65vh' }}>
           {GALLERY_IMAGES.map((image, index) => (
             <SlideUpImage
               key={image.id}
@@ -101,7 +103,7 @@ export default function Gallery() {
         {/* Dots */}
         <div className="absolute bottom-6 md:bottom-10 flex gap-2">
           {GALLERY_IMAGES.map((_, i) => (
-            <StackDot key={i} scrollYProgress={scrollYProgress} index={i} total={GALLERY_IMAGES.length} />
+            <StackDot key={i} scrollYProgress={scrollYProgress} index={i} />
           ))}
         </div>
       </div>

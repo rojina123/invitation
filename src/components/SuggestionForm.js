@@ -46,10 +46,10 @@ export default function SuggestionForm() {
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}
       >
-        <p className="text-amber-700/60 text-sm md:text-base tracking-[0.3em] uppercase mb-3 font-[var(--font-patrick)]">
+        <p className="text-amber-700/60 text-sm md:text-base tracking-[0.3em] uppercase mb-3 font-[var(--font-display)]">
           We&apos;d love to hear
         </p>
-        <h2 className="text-3xl md:text-5xl lg:text-6xl text-amber-900 font-[var(--font-patrick)] italic">
+        <h2 className="text-3xl md:text-5xl lg:text-6xl text-amber-900 font-[var(--font-display)] italic">
           Marriage Suggestions
         </h2>
         <div className="mt-3 flex items-center justify-center gap-3">
@@ -72,7 +72,7 @@ export default function SuggestionForm() {
             animate={{ opacity: 1, scale: 1 }}
           >
             <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-4" />
-            <p className="text-xl text-amber-900 font-[var(--font-patrick)] mb-2">
+            <p className="text-xl text-amber-900 font-[var(--font-display)] mb-2">
               Thank you!
             </p>
             <p className="text-amber-700/70 text-sm">
@@ -86,7 +86,7 @@ export default function SuggestionForm() {
           >
             {/* Name */}
             <div className="mb-5">
-              <label className="block text-amber-800 text-sm mb-1.5 font-[var(--font-patrick)]">
+              <label className="block text-amber-800 text-sm mb-1.5 font-[var(--font-display)]">
                 Your Name
               </label>
               <input
@@ -103,7 +103,7 @@ export default function SuggestionForm() {
 
             {/* Suggestion */}
             <div className="mb-6">
-              <label className="block text-amber-800 text-sm mb-1.5 font-[var(--font-patrick)]">
+              <label className="block text-amber-800 text-sm mb-1.5 font-[var(--font-display)]">
                 Your Suggestion
               </label>
               <textarea
