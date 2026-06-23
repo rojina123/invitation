@@ -1,14 +1,12 @@
-import { Flower2 } from 'lucide-react';
-
 export default function FlowerSeparator({ className = '', light = false }) {
-  const lineColor = light ? 'from-white/30' : 'from-amber-600/25';
-  const iconColor = light ? 'text-white/40' : 'text-amber-600/40';
+  const lineColor = light ? 'bg-white/20' : 'bg-amber-600/20';
+  const accentColor = light ? 'border-white/20 bg-white/10' : 'border-amber-600/20 bg-amber-600/10';
 
   return (
-    <div className={`flex items-center justify-center gap-2 ${className}`}>
-      <span className={`block h-px w-8 md:w-14 bg-gradient-to-l ${lineColor} to-transparent rounded-full`} />
-      <Flower2 className={`w-3.5 h-3.5 md:w-4 md:h-4 ${iconColor}`} />
-      <span className={`block h-px w-8 md:w-14 bg-gradient-to-r ${lineColor} to-transparent rounded-full`} />
+    <div className={`flex items-center justify-center gap-3 ${className}`}>
+      <span className={`block h-px w-10 md:w-16 ${lineColor}`} />
+      <span className={`block w-2 h-2 rotate-45 border ${accentColor}`} />
+      <span className={`block h-px w-10 md:w-16 ${lineColor}`} />
     </div>
   );
 }

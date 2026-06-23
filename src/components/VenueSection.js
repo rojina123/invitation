@@ -32,10 +32,10 @@ export default function VenueSection() {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
       >
-        <p className="text-amber-700/50 text-xs md:text-sm tracking-[0.3em] uppercase mb-3 font-[var(--font-patrick)]">
+        <p className="text-amber-700/50 text-xs md:text-sm tracking-[0.3em] uppercase mb-3 font-[var(--font-display)]">
           The Celebration
         </p>
-        <h2 className="text-3xl md:text-5xl lg:text-6xl text-amber-900 font-[var(--font-patrick)] italic">
+        <h2 className="text-3xl md:text-5xl lg:text-6xl text-amber-900 font-[var(--font-display)] italic">
           Venue
         </h2>
         <FlowerSeparator className="mt-4" />
@@ -75,7 +75,7 @@ export default function VenueSection() {
 
               {/* Venue name + description */}
               <div>
-                <h3 className="text-xl md:text-2xl text-amber-900 font-[var(--font-patrick)] mb-2">
+                <h3 className="text-xl md:text-2xl text-amber-900 font-[var(--font-display)] mb-2">
                   The Grand Palace Hall
                 </h3>
                 <p className="text-amber-700/70 text-sm md:text-base leading-relaxed">
@@ -105,7 +105,7 @@ export default function VenueSection() {
             {/* ── Right: QR code (2/5) ── */}
             <div className="md:col-span-2 flex flex-col items-center justify-center border-t md:border-t-0 md:border-l border-amber-200/30 pt-6 md:pt-0 md:pl-6">
               {/* Scan label */}
-              <div className="flex items-center gap-2 mb-3 text-amber-700/50 text-xs md:text-sm font-[var(--font-patrick)] tracking-wider">
+              <div className="flex items-center gap-2 mb-3 text-amber-700/50 text-xs md:text-sm font-[var(--font-display)] tracking-wider">
                 <ScanLine className="w-3.5 h-3.5" />
                 <span>Scan for directions</span>
               </div>
@@ -128,7 +128,7 @@ export default function VenueSection() {
                 ) : (
                   <div className="text-amber-700 text-center px-2">
                     <MapPin className="w-8 h-8 mx-auto mb-1 text-amber-400" />
-                    <p className="text-[10px] font-[var(--font-patrick)]">QR Code</p>
+                    <p className="text-[10px] font-[var(--font-display)]">QR Code</p>
                   </div>
                 )}
               </div>

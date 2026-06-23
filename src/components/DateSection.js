@@ -4,7 +4,7 @@ import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import FlowerSeparator from './FlowerSeparator';
 
-const WEDDING_DATE = new Date('2026-11-15T00:00:00+0545');
+const WEDDING_DATE = new Date('2026-06-28T10:00:00+0545');
 
 function calcTimeLeft() {
   const diff = WEDDING_DATE.getTime() - Date.now();
@@ -22,7 +22,7 @@ function AnimatedNumber({ value, label }) {
     <div className="flex flex-col items-center">
       <div className="relative w-16 h-16 md:w-20 md:h-20 bg-white/50 backdrop-blur-sm rounded-xl border border-amber-200/40 shadow-md flex items-center justify-center overflow-hidden">
         <motion.span
-          className="text-2xl md:text-3xl text-amber-900 font-[var(--font-cinzel)] tabular-nums"
+          className="text-2xl md:text-3xl text-amber-900 font-[var(--font-display)] tabular-nums"
           key={value}
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -32,7 +32,7 @@ function AnimatedNumber({ value, label }) {
           {String(value).padStart(2, '0')}
         </motion.span>
       </div>
-      <span className="text-[10px] md:text-xs text-amber-700/50 mt-1.5 uppercase tracking-[0.15em] font-[var(--font-patrick)]">
+      <span className="text-[10px] md:text-xs text-amber-700/50 mt-1.5 uppercase tracking-[0.15em] font-[var(--font-display)]">
         {label}
       </span>
     </div>
@@ -88,7 +88,7 @@ export default function DateSection() {
         animate={isInView ? 'visible' : 'hidden'}
       >
         {/* Pre-header */}
-        <motion.p className="text-amber-700/50 text-xs md:text-sm tracking-[0.3em] uppercase mb-4 font-[var(--font-patrick)]" variants={childVariants}>
+        <motion.p className="text-amber-700/50 text-xs md:text-sm tracking-[0.3em] uppercase mb-4 font-[var(--font-display)]" variants={childVariants}>
           Counting down to
         </motion.p>
 
@@ -97,7 +97,7 @@ export default function DateSection() {
         </motion.div>
 
         {/* "The Date" heading */}
-        <motion.h2 className="text-4xl md:text-6xl lg:text-7xl text-amber-900 font-[var(--font-patrick)] italic mb-3" variants={childVariants}>
+        <motion.h2 className="text-4xl md:text-6xl lg:text-7xl text-amber-900 font-[var(--font-display)] italic mb-3" variants={childVariants}>
           The Date
         </motion.h2>
 
@@ -120,7 +120,7 @@ export default function DateSection() {
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 1.2, delay: 1.0, ease: 'easeOut' }}
               >
-                Sunday, 14th of Ashar, 2083
+                Sunday, 28th of June, 2026
               </motion.p>
               <motion.div
                 className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-300/20 to-transparent"
@@ -138,11 +138,11 @@ export default function DateSection() {
           variants={childVariants}
         >
           <AnimatedNumber value={timeLeft.days} label="Days" />
-          <span className="text-2xl md:text-3xl text-amber-600/30 font-[var(--font-patrick)] mt-[-1.5rem]">:</span>
+          <span className="text-2xl md:text-3xl text-amber-600/30 font-[var(--font-display)] mt-[-1.5rem]">:</span>
           <AnimatedNumber value={timeLeft.hours} label="Hours" />
-          <span className="text-2xl md:text-3xl text-amber-600/30 font-[var(--font-patrick)] mt-[-1.5rem]">:</span>
+          <span className="text-2xl md:text-3xl text-amber-600/30 font-[var(--font-display)] mt-[-1.5rem]">:</span>
           <AnimatedNumber value={timeLeft.minutes} label="Minutes" />
-          <span className="text-2xl md:text-3xl text-amber-600/30 font-[var(--font-patrick)] mt-[-1.5rem]">:</span>
+          <span className="text-2xl md:text-3xl text-amber-600/30 font-[var(--font-display)] mt-[-1.5rem]">:</span>
           <AnimatedNumber value={timeLeft.seconds} label="Seconds" />
         </motion.div>
 
@@ -165,7 +165,7 @@ export default function DateSection() {
           <FlowerSeparator className="mb-4" />
         </motion.div>
 
-        <motion.p className="text-amber-700/50 text-xs md:text-sm font-[var(--font-patrick)] italic" variants={childVariants}>
+        <motion.p className="text-amber-700/50 text-xs md:text-sm font-[var(--font-display)] italic" variants={childVariants}>
           Mark your calendars
         </motion.p>
 

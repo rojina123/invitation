@@ -1,15 +1,13 @@
-import { Flower2 } from 'lucide-react';
-
 export default function SectionDivider() {
   return (
     <div className="flex items-center justify-center py-8 md:py-12">
-      <span className="block h-px w-10 md:w-16 bg-gradient-to-l from-amber-600/20 to-transparent rounded-full" />
+      <span className="block h-px w-12 md:w-20 bg-gradient-to-l from-amber-600/20 to-transparent" />
       <div className="flex items-center gap-2 mx-4">
-        <Flower2 className="w-3 h-3 md:w-3.5 md:h-3.5 text-amber-600/30 -rotate-12" />
-        <div className="w-1.5 h-1.5 rounded-full bg-amber-600/20" />
-        <Flower2 className="w-3 h-3 md:w-3.5 md:h-3.5 text-amber-600/30 rotate-12" />
+        <span className="block w-1.5 h-1.5 rotate-45 border border-amber-600/20 bg-amber-600/10" />
+        <span className="block w-2.5 h-0.5 bg-amber-600/20 rotate-45" />
+        <span className="block w-1.5 h-1.5 rotate-45 border border-amber-600/20 bg-amber-600/10" />
       </div>
-      <span className="block h-px w-10 md:w-16 bg-gradient-to-r from-amber-600/20 to-transparent rounded-full" />
+      <span className="block h-px w-12 md:w-20 bg-gradient-to-r from-amber-600/20 to-transparent" />
     </div>
   );
 }

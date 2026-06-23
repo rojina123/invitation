@@ -9,4 +9,6 @@
 - Use parallax scrolling effects for the gallery section. Confidence: 0.65
 - Add smooth section-to-section transition animations throughout the page. Confidence: 0.65
 - Animate bride/groom names with a handwriting-style drawing reveal (SVG stroke-dashoffset or similar \"someone is drawing it\" effect). Confidence: 0.65
-- In gallery sections, make photos larger and stack them like scattered physical photos tilted on top of one another rather than a clean grid. Confidence: 0.65
+- In gallery sections, make photos significantly larger (generous sizing beyond default) and stack them like scattered physical photos tilted on top of one another rather than a clean grid. Confidence: 0.72
+- Use square image frames (no rounded corners/circular) for all profile images throughout the site. Confidence: 0.82
+- Add thick photographic-style borders around images to make them look like printed photographs. Confidence: 0.80
